@@ -1,0 +1,34 @@
+# Global Outage Monitor 配置文件模板
+# 复制本文件为 config/config.yaml 并按你的运行环境修改即可
+
+network:
+  # 可选：海外状态源代理地址（如 "http://127.0.0.1:7890" 或 "socks5://127.0.0.1:1080"）
+  # 留空 "" 表示全部直连；也可通过环境变量 OUTAGE_PROXY 动态覆盖
+  overseas_proxy: ""
+  request_timeout_seconds: 12.0
+  max_concurrency: 20
+
+polling:
+  # 主巡检周期（秒）
+  interval_seconds: 75
+  # 同一故障未发生阶段跃迁时，进展更新的最小输出间隔（分钟）
+  progress_cooldown_minutes: 20
+  # 首次启动空库时仅静默归档历史与陈旧工单，避免初次运行刷屏
+  bootstrap_active_only: true
+  # 合成探针连续 5xx / 断联多少轮才判定为硬故障
+  probe_failure_threshold: 3
+
+output:
+  # 控制台输出（支持 "markdown" 或 "json"）
+  console_enabled: true
+  console_format: "markdown"
+  # 结构化事件流落盘路径（留空 "" 则不写 JSONL 文件）
+  jsonl_path: "data/events.jsonl"
+  # 可选：通用 HTTP Webhook 回调地址（发生故障/进展/恢复时 POST 标准化 JSON；留空 "" 不启用）
+  # 也可通过环境变量 OUTAGE_WEBHOOK_URL 动态注入
+  webhook_url: ""
+  webhook_timeout_seconds: 10.0
+
+storage:
+  db_path: "data/monitor.db"
+  log_path: "logs/monitor.log"

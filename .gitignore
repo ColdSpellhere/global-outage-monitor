@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime config & state (never commit personal proxy/webhook/state)
+config/config.yaml
+data/
+logs/
+*.db
+*.log
+.env

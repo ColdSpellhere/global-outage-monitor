@@ -1,0 +1,15 @@
+[Unit]
+Description=Global Outage Monitor - Deterministic 24/7 Major Internet Outage Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/global-outage-monitor
+ExecStart=/opt/global-outage-monitor/.venv/bin/python /opt/global-outage-monitor/main.py run
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

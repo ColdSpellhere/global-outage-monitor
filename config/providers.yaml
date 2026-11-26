@@ -1,0 +1,718 @@
+# 全球与国内 68 家重大互联网服务监测名录
+# collector 支持:
+#   statuspage_v2   - Atlassian Statuspage v2 JSON (summary.json + incidents.json)
+#   aws_health      - AWS Health Dashboard Public UTF-16 JSON
+#   gcp_json        - Google Cloud Incidents JSON
+#   gworkspace_json - Google Workspace Incidents JSON
+#   m365_json       - Microsoft Cloud Status (/api/feed/mac & /ppac)
+#   apple_jsonp     - Apple System Status Gzip JSON/JSONP
+#   slack_json      - Slack Status API v2
+#   meta_json       - Meta Status Orgs JSON
+#   rss             - 官方标准 RSS / Atom 事件源
+#   probe_radar     - 多端点合成探针 + 三榜实时热搜交叉验证引擎
+
+providers:
+  # ==================== 一、全球与国内云基础设施、CDN 与边缘网络 (16家) ====================
+  - id: aws
+    name: AWS (Amazon Web Services)
+    category: cloud
+    collector: aws_health
+    route: proxy
+    url: https://health.aws.amazon.com/public/currentevents
+    portal_url: https://health.aws.amazon.com/health/status
+    hot_aliases: ["AWS", "亚马逊云"]
+
+  - id: azure
+    name: Microsoft Azure
+    category: cloud
+    collector: rss
+    route: proxy
+    url: https://azure.status.microsoft/en-us/status/feed/
+    portal_url: https://azure.status.microsoft/en-us/status
+    hot_aliases: ["Azure", "微软云"]
+    ignore_keywords: ["scheduled maintenance"]
+
+  - id: gcp
+    name: Google Cloud (GCP)
+    category: cloud
+    collector: gcp_json
+    route: proxy
+    url: https://status.cloud.google.com/incidents.json
+    portal_url: https://status.cloud.google.com/
+    hot_aliases: ["谷歌云", "Google Cloud", "GCP"]
+
+  - id: cloudflare
+    name: Cloudflare
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.cloudflarestatus.com/api/v2/summary.json
+    portal_url: https://www.cloudflarestatus.com/
+    hot_aliases: ["Cloudflare"]
+    ignore_keywords: ["re-routed", "scheduled maintenance", "datacenter maintenance"]
+
+  - id: aliyun
+    name: 阿里云 (Alibaba Cloud)
+    category: cloud
+    collector: probe_radar
+    route: direct
+    portal_url: https://status.aliyun.com/
+    probe_urls:
+      - https://status.aliyun.com/
+      - https://www.aliyun.com/
+      - https://ecs.aliyuncs.com/
+    hot_aliases: ["阿里云"]
+
+  - id: huaweicloud
+    name: 华为云 (Huawei Cloud)
+    category: cloud
+    collector: probe_radar
+    route: direct
+    portal_url: https://status.huaweicloud.com/
+    probe_urls:
+      - https://www.huaweicloud.com/
+      - https://console.huaweicloud.com/
+    hot_aliases: ["华为云"]
+
+  - id: tencentcloud
+    name: 腾讯云 (Tencent Cloud)
+    category: cloud
+    collector: probe_radar
+    route: direct
+    portal_url: https://status.cloud.tencent.com/
+    probe_urls:
+      - https://status.cloud.tencent.com/
+      - https://cloud.tencent.com/
+      - https://www.dnspod.cn/
+    hot_aliases: ["腾讯云", "DNSPod"]
+
+  - id: volcengine
+    name: 火山引擎 (Volcengine)
+    category: cloud
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.volcengine.com/
+    probe_urls:
+      - https://www.volcengine.com/
+      - https://console.volcengine.com/
+    hot_aliases: ["火山引擎"]
+
+  - id: baiducloud
+    name: 百度智能云
+    category: cloud
+    collector: probe_radar
+    route: direct
+    portal_url: https://cloud.baidu.com/
+    probe_urls:
+      - https://cloud.baidu.com/
+      - https://console.bce.baidu.com/
+    hot_aliases: ["百度云", "百度智能云"]
+
+  - id: digitalocean
+    name: DigitalOcean
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.digitalocean.com/api/v2/summary.json
+    portal_url: https://status.digitalocean.com/
+
+  - id: linode
+    name: Akamai / Linode
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.linode.com/api/v2/summary.json
+    portal_url: https://status.linode.com/
+
+  - id: fastly
+    name: Fastly CDN
+    category: cloud
+    collector: rss
+    route: proxy
+    url: https://www.fastlystatus.com/history.rss
+    portal_url: https://www.fastlystatus.com/
+    ignore_keywords: ["scheduled maintenance"]
+
+  - id: vercel
+    name: Vercel
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.vercel-status.com/api/v2/summary.json
+    portal_url: https://www.vercel-status.com/
+
+  - id: netlify
+    name: Netlify
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.netlifystatus.com/api/v2/summary.json
+    portal_url: https://www.netlifystatus.com/
+
+  - id: render
+    name: Render
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.render.com/api/v2/summary.json
+    portal_url: https://status.render.com/
+
+  - id: flyio
+    name: Fly.io
+    category: cloud
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.flyio.net/api/v2/summary.json
+    portal_url: https://status.flyio.net/
+
+  # ==================== 二、全球与国产核心大模型及 AI 平台 (16家) ====================
+  - id: openai
+    name: OpenAI (ChatGPT / API)
+    category: ai
+    collector: rss
+    route: proxy
+    url: https://status.openai.com/feed.rss
+    portal_url: https://status.openai.com/
+    hot_aliases: ["ChatGPT", "OpenAI", "Sora"]
+    core_keywords: ["chatgpt", "api", "responses", "completions", "realtime", "login", "authentication", "sora", "outage", "widespread", "high error"]
+    ignore_keywords: ["codex github reviews", "scheduled maintenance", "fine-tuning job delay"]
+
+  - id: claude
+    name: Anthropic (Claude / Claude Code)
+    category: ai
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.claude.com/api/v2/summary.json
+    portal_url: https://status.claude.com/
+    hot_aliases: ["Claude", "Anthropic"]
+
+  - id: deepseek
+    name: DeepSeek (深度求索)
+    category: ai
+    collector: rss
+    route: direct
+    url: https://status.deepseek.com/history.rss
+    portal_url: https://status.deepseek.com/
+    hot_aliases: ["DeepSeek", "深度求索"]
+
+  - id: gemini
+    name: Google Gemini / AI Studio
+    category: ai
+    collector: probe_radar
+    route: proxy
+    portal_url: https://aistudio.google.com/status
+    probe_urls:
+      - https://gemini.google.com/
+      - https://aistudio.google.com/
+    hot_aliases: ["Gemini"]
+
+  - id: kimi
+    name: 月之暗面 (Kimi / Moonshot)
+    category: ai
+    collector: statuspage_v2
+    route: direct
+    url: https://status.moonshot.cn/api/v2/summary.json
+    portal_url: https://status.moonshot.cn/
+    hot_aliases: ["Kimi", "月之暗面"]
+
+  - id: cursor
+    name: Cursor / xAI Status
+    category: ai
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.cursor.com/api/v2/summary.json
+    portal_url: https://status.cursor.com/
+    hot_aliases: ["Cursor", "Grok"]
+
+  - id: groq
+    name: Groq Cloud
+    category: ai
+    collector: statuspage_v2
+    route: proxy
+    url: https://groqstatus.com/api/v2/summary.json
+    portal_url: https://groqstatus.com/
+
+  - id: perplexity
+    name: Perplexity AI
+    category: ai
+    collector: probe_radar
+    route: proxy
+    portal_url: https://status.perplexity.com/
+    probe_urls:
+      - https://www.perplexity.ai/
+      - https://api.perplexity.ai/
+    hot_aliases: ["Perplexity"]
+
+  - id: openrouter
+    name: OpenRouter
+    category: ai
+    collector: probe_radar
+    route: proxy
+    portal_url: https://status.openrouter.ai/
+    probe_urls:
+      - https://openrouter.ai/api/v1/models
+      - https://openrouter.ai/
+    hot_aliases: ["OpenRouter"]
+
+  - id: huggingface
+    name: Hugging Face
+    category: ai
+    collector: probe_radar
+    route: proxy
+    portal_url: https://status.huggingface.co/
+    probe_urls:
+      - https://huggingface.co/
+      - https://huggingface.co/api/models?limit=1
+    hot_aliases: ["HuggingFace", "Hugging Face"]
+
+  - id: together
+    name: Together AI
+    category: ai
+    collector: probe_radar
+    route: proxy
+    portal_url: https://status.together.ai/
+    probe_urls:
+      - https://api.together.xyz/
+      - https://www.together.ai/
+
+  - id: qwen
+    name: 通义千问 / 阿里云百炼
+    category: ai
+    collector: probe_radar
+    route: direct
+    portal_url: https://status.aliyun.com/
+    probe_urls:
+      - https://tongyi.aliyun.com/
+      - https://dashscope.aliyuncs.com/
+    hot_aliases: ["通义千问", "千问", "百炼"]
+
+  - id: doubao
+    name: 豆包 (Doubao) / 火山方舟
+    category: ai
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.doubao.com/
+    probe_urls:
+      - https://www.doubao.com/
+      - https://ark.cn-beijing.volces.com/
+    hot_aliases: ["豆包"]
+
+  - id: zhipu
+    name: 智谱清言 (GLM)
+    category: ai
+    collector: probe_radar
+    route: direct
+    portal_url: https://open.bigmodel.cn/
+    probe_urls:
+      - https://chatglm.cn/
+      - https://open.bigmodel.cn/
+    hot_aliases: ["智谱", "智谱清言", "ChatGLM"]
+
+  - id: siliconflow
+    name: 硅基流动 (SiliconFlow)
+    category: ai
+    collector: probe_radar
+    route: direct
+    portal_url: https://siliconflow.cn/
+    probe_urls:
+      - https://siliconflow.cn/
+      - https://api.siliconflow.cn/
+    hot_aliases: ["硅基流动"]
+
+  - id: minimax
+    name: MiniMax / 海螺 AI
+    category: ai
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.minimaxi.com/
+    probe_urls:
+      - https://www.minimaxi.com/
+      - https://api.minimax.chat/
+    hot_aliases: ["MiniMax", "海螺AI"]
+
+  # ==================== 三、研发工程、包管理、数据库与全球支付底座 (12家) ====================
+  - id: github
+    name: GitHub
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.githubstatus.com/api/v2/summary.json
+    portal_url: https://www.githubstatus.com/
+    hot_aliases: ["GitHub"]
+
+  - id: gitlab
+    name: GitLab
+    category: dev
+    collector: probe_radar
+    route: proxy
+    portal_url: https://status.gitlab.com/
+    probe_urls:
+      - https://gitlab.com/explore
+      - https://gitlab.com/api/v4/version
+    hot_aliases: ["GitLab"]
+
+  - id: bitbucket
+    name: Atlassian Bitbucket
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://bitbucket.status.atlassian.com/api/v2/summary.json
+    portal_url: https://bitbucket.status.atlassian.com/
+
+  - id: docker
+    name: Docker Hub
+    category: dev
+    collector: rss
+    route: proxy
+    url: https://www.dockerstatus.com/history.rss
+    portal_url: https://www.dockerstatus.com/
+    hot_aliases: ["Docker"]
+    ignore_keywords: ["scheduled maintenance"]
+
+  - id: npm
+    name: npm Registry
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.npmjs.org/api/v2/summary.json
+    portal_url: https://status.npmjs.org/
+
+  - id: pypi
+    name: PyPI (Python Package Index)
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.python.org/api/v2/summary.json
+    portal_url: https://status.python.org/
+
+  - id: crates
+    name: Crates.io (Rust)
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.crates.io/api/v2/summary.json
+    portal_url: https://status.crates.io/
+
+  - id: supabase
+    name: Supabase
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.supabase.com/api/v2/summary.json
+    portal_url: https://status.supabase.com/
+
+  - id: mongodb
+    name: MongoDB Atlas
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.cloud.mongodb.com/api/v2/summary.json
+    portal_url: https://status.cloud.mongodb.com/
+
+  - id: sentry
+    name: Sentry
+    category: dev
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.sentry.io/api/v2/summary.json
+    portal_url: https://status.sentry.io/
+
+  - id: datadog
+    name: Datadog
+    category: dev
+    collector: rss
+    route: proxy
+    url: https://status.datadoghq.com/history.rss
+    portal_url: https://status.datadoghq.com/
+    ignore_keywords: ["scheduled maintenance"]
+
+  - id: stripe
+    name: Stripe (Global Payments)
+    category: dev
+    collector: rss
+    route: proxy
+    url: https://www.stripestatus.com/history.rss
+    portal_url: https://www.stripestatus.com/
+    ignore_keywords: ["scheduled maintenance"]
+
+  # ==================== 四、企业办公与协同生产力 SaaS (12家) ====================
+  - id: m365
+    name: Microsoft 365 (Outlook / Teams / OneDrive)
+    category: saas
+    collector: m365_json
+    route: proxy
+    url: https://status.cloud.microsoft/api/feed/mac
+    secondary_url: https://status.cloud.microsoft/api/feed/ppac
+    portal_url: https://status.cloud.microsoft/
+    hot_aliases: ["Outlook", "微软", "Teams", "OneDrive", "Office365"]
+
+  - id: gworkspace
+    name: Google Workspace (Gmail / Drive / Meet)
+    category: saas
+    collector: gworkspace_json
+    route: proxy
+    url: https://www.google.com/appsstatus/dashboard/incidents.json
+    portal_url: https://www.google.com/appsstatus/dashboard/
+    hot_aliases: ["Gmail", "Google Drive"]
+
+  - id: slack
+    name: Slack
+    category: saas
+    collector: slack_json
+    route: proxy
+    url: https://slack-status.com/api/v2.0.0/current
+    portal_url: https://slack-status.com/
+
+  - id: zoom
+    name: Zoom
+    category: saas
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.zoom.us/api/v2/summary.json
+    portal_url: https://status.zoom.us/
+
+  - id: notion
+    name: Notion
+    category: saas
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.notion-status.com/api/v2/summary.json
+    portal_url: https://www.notion-status.com/
+    hot_aliases: ["Notion"]
+
+  - id: atlassian
+    name: Atlassian (Jira / Confluence)
+    category: saas
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.atlassian.com/api/v2/summary.json
+    portal_url: https://status.atlassian.com/
+
+  - id: linear
+    name: Linear
+    category: saas
+    collector: statuspage_v2
+    route: proxy
+    url: https://linearstatus.com/api/v2/summary.json
+    portal_url: https://linearstatus.com/
+
+  - id: figma
+    name: Figma
+    category: saas
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.figma.com/api/v2/summary.json
+    portal_url: https://status.figma.com/
+    hot_aliases: ["Figma"]
+
+  - id: feishu
+    name: 飞书 (Feishu)
+    category: saas
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.feishu.cn/
+    probe_urls:
+      - https://www.feishu.cn/
+      - https://open.feishu.cn/
+    hot_aliases: ["飞书"]
+
+  - id: dingtalk
+    name: 钉钉 (DingTalk)
+    category: saas
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.dingtalk.com/
+    probe_urls:
+      - https://www.dingtalk.com/
+      - https://open.dingtalk.com/
+    hot_aliases: ["钉钉"]
+
+  - id: wecom
+    name: 企业微信 / 腾讯会议
+    category: saas
+    collector: probe_radar
+    route: direct
+    portal_url: https://work.weixin.qq.com/
+    probe_urls:
+      - https://work.weixin.qq.com/
+      - https://meeting.tencent.com/
+    hot_aliases: ["企业微信", "腾讯会议"]
+
+  - id: wps
+    name: WPS / 金山文档
+    category: saas
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.kdocs.cn/
+    probe_urls:
+      - https://www.kdocs.cn/
+      - https://www.wps.cn/
+    hot_aliases: ["WPS", "金山文档"]
+
+  # ==================== 五、现象级 C 端社交、内容与国民生活平台 (16家) ====================
+  - id: apple
+    name: Apple 系统服务 (iCloud / App Store / Apple Pay)
+    category: consumer
+    collector: apple_jsonp
+    route: proxy
+    url: https://www.apple.com/support/systemstatus/data/system_status_en_US.js
+    portal_url: https://www.apple.com/support/systemstatus/
+    hot_aliases: ["苹果服务器", "iCloud", "App Store", "AppStore"]
+
+  - id: meta
+    name: Meta (WhatsApp / Instagram / Facebook)
+    category: consumer
+    collector: meta_json
+    route: proxy
+    url: https://metastatus.com/data/orgs.json
+    portal_url: https://metastatus.com/
+    probe_urls:
+      - https://www.instagram.com/
+      - https://web.whatsapp.com/
+    hot_aliases: ["Instagram", "WhatsApp", "Facebook"]
+
+  - id: discord
+    name: Discord
+    category: consumer
+    collector: statuspage_v2
+    route: proxy
+    url: https://discordstatus.com/api/v2/summary.json
+    portal_url: https://discordstatus.com/
+    hot_aliases: ["Discord"]
+
+  - id: reddit
+    name: Reddit
+    category: consumer
+    collector: statuspage_v2
+    route: proxy
+    url: https://www.redditstatus.com/api/v2/summary.json
+    portal_url: https://www.redditstatus.com/
+
+  - id: epicgames
+    name: Epic Games (EOS / Store / Fortnite)
+    category: consumer
+    collector: statuspage_v2
+    route: proxy
+    url: https://status.epicgames.com/api/v2/summary.json
+    portal_url: https://status.epicgames.com/
+
+  - id: tiktok
+    name: TikTok
+    category: consumer
+    collector: probe_radar
+    route: proxy
+    portal_url: https://www.tiktok.com/
+    probe_urls:
+      - https://www.tiktok.com/
+      - https://open.tiktokapis.com/
+    hot_aliases: ["TikTok"]
+
+  - id: youtube
+    name: YouTube
+    category: consumer
+    collector: probe_radar
+    route: proxy
+    portal_url: https://www.youtube.com/
+    probe_urls:
+      - https://www.youtube.com/
+      - https://m.youtube.com/
+    hot_aliases: ["YouTube", "油管"]
+
+  - id: x_twitter
+    name: X (Twitter)
+    category: consumer
+    collector: probe_radar
+    route: proxy
+    portal_url: https://x.com/
+    probe_urls:
+      - https://x.com/
+      - https://api.x.com/
+    hot_aliases: ["推特", "X平台", "Twitter"]
+
+  - id: steam
+    name: Steam
+    category: consumer
+    collector: probe_radar
+    route: proxy
+    portal_url: https://store.steampowered.com/
+    probe_urls:
+      - https://store.steampowered.com/
+      - https://api.steampowered.com/ISteamWebAPIUtil/GetServerInfo/v1/
+    hot_aliases: ["Steam"]
+
+  - id: douyin
+    name: 抖音 (Douyin)
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.douyin.com/
+    probe_urls:
+      - https://www.douyin.com/
+      - https://open.douyin.com/
+    hot_aliases: ["抖音"]
+
+  - id: wechat
+    name: 微信 (WeChat)
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://weixin.qq.com/
+    probe_urls:
+      - https://weixin.qq.com/
+      - https://mp.weixin.qq.com/
+    hot_aliases: ["微信"]
+
+  - id: alipay
+    name: 支付宝 (Alipay)
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.alipay.com/
+    probe_urls:
+      - https://www.alipay.com/
+      - https://open.alipay.com/
+    hot_aliases: ["支付宝"]
+
+  - id: taobao_jd
+    name: 淘宝 / 天猫 / 京东
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.taobao.com/
+    probe_urls:
+      - https://www.taobao.com/
+      - https://www.jd.com/
+    hot_aliases: ["淘宝", "天猫", "京东"]
+
+  - id: meituan_pdd
+    name: 美团 / 拼多多
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.meituan.com/
+    probe_urls:
+      - https://www.meituan.com/
+      - https://www.pinduoduo.com/
+    hot_aliases: ["美团", "美团外卖", "拼多多"]
+
+  - id: xiaohongshu
+    name: 小红书 (Xiaohongshu)
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.xiaohongshu.com/
+    probe_urls:
+      - https://www.xiaohongshu.com/
+      - https://creator.xiaohongshu.com/
+    hot_aliases: ["小红书"]
+
+  - id: bilibili_weibo
+    name: Bilibili (B站) / 微博 / 网易云音乐
+    category: consumer
+    collector: probe_radar
+    route: direct
+    portal_url: https://www.bilibili.com/
+    probe_urls:
+      - https://www.bilibili.com/
+      - https://music.163.com/
+    hot_aliases: ["B站", "哔哩哔哩", "微博", "网易云音乐", "网易云"]
