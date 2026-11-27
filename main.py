@@ -61,6 +61,7 @@ async def cmd_check_once(args: argparse.Namespace) -> int:
     sm = IncidentStateMachine(
         ROOT_DIR / cfg.db_path,
         progress_cooldown_minutes=cfg.progress_cooldown_minutes,
+        progress_stage_change_only=cfg.progress_stage_change_only,
         bootstrap_active_only=cfg.bootstrap_active_only,
     )
     coord = MonitorCoordinator(cfg, providers, sm)
@@ -113,6 +114,7 @@ async def cmd_run_daemon(args: argparse.Namespace) -> int:
     sm = IncidentStateMachine(
         ROOT_DIR / cfg.db_path,
         progress_cooldown_minutes=cfg.progress_cooldown_minutes,
+        progress_stage_change_only=cfg.progress_stage_change_only,
         bootstrap_active_only=cfg.bootstrap_active_only,
     )
     coord = MonitorCoordinator(cfg, providers, sm)

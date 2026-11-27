@@ -17,10 +17,13 @@ class AppConfig:
     max_concurrency: int = 20
 
     interval_seconds: int = 75
-    progress_cooldown_minutes: int = 20
+    progress_cooldown_minutes: int = 60
+    progress_stage_change_only: bool = True
     bootstrap_active_only: bool = True
     probe_failure_threshold: int = 5
     enable_standalone_probe_alerts: bool = False
+    alert_rubric_threshold: int = 80
+    shadow_mode: bool = False
 
     console_enabled: bool = True
     console_format: str = "markdown"  # markdown | json
@@ -30,6 +33,7 @@ class AppConfig:
 
     db_path: str = "data/monitor.db"
     log_path: str = "logs/monitor.log"
+    shadow_audit_path: str = "data/shadow_audit.jsonl"
 
 
 def load_app_config(config_path: Path | None = None) -> AppConfig:
@@ -48,10 +52,13 @@ def load_app_config(config_path: Path | None = None) -> AppConfig:
         request_timeout_seconds=float(net.get("request_timeout_seconds", 12.0)),
         max_concurrency=int(net.get("max_concurrency", 20)),
         interval_seconds=int(poll.get("interval_seconds", 75)),
-        progress_cooldown_minutes=int(poll.get("progress_cooldown_minutes", 20)),
+        progress_cooldown_minutes=int(poll.get("progress_cooldown_minutes", 60)),
+        progress_stage_change_only=bool(poll.get("progress_stage_change_only", True)),
         bootstrap_active_only=bool(poll.get("bootstrap_active_only", True)),
         probe_failure_threshold=int(poll.get("probe_failure_threshold", 5)),
         enable_standalone_probe_alerts=bool(poll.get("enable_standalone_probe_alerts", False)),
+        alert_rubric_threshold=int(poll.get("alert_rubric_threshold", 80)),
+        shadow_mode=bool(poll.get("shadow_mode", False)),
         console_enabled=bool(out.get("console_enabled", True)),
         console_format=str(out.get("console_format", "markdown")),
         jsonl_path=str(out.get("jsonl_path", "data/events.jsonl")).strip(),
@@ -59,6 +66,7 @@ def load_app_config(config_path: Path | None = None) -> AppConfig:
         webhook_timeout_seconds=float(out.get("webhook_timeout_seconds", 10.0)),
         db_path=str(st.get("db_path", "data/monitor.db")),
         log_path=str(st.get("log_path", "logs/monitor.log")),
+        shadow_audit_path=str(st.get("shadow_audit_path", "data/shadow_audit.jsonl")),
     )
 
 

@@ -72,6 +72,15 @@ def format_incident_markdown(decision: DispatchDecision) -> tuple[str, str]:
 
     if decision.action == AlertAction.OUTBREAK:
         title = f"🌐 [外部服务故障快讯] {inc.provider_name} 发生{inc.severity.label_zh} ({inc.severity.value.upper()})"
+        extra_lines = ""
+        corr = inc.extra_meta.get("correlated_downstream") or []
+        if corr:
+            names = "、".join(str(c.get("provider_name", "")) for c in corr if c.get("provider_name"))
+            if names:
+                extra_lines += f"- **同期关联受波及服务**：{names}\n"
+        ext_sig = str(inc.extra_meta.get("external_signals") or "").strip()
+        if ext_sig:
+            extra_lines += f"- **外部独立观测佐证**：{ext_sig}\n"
         body = (
             f"### {title}\n"
             f"- **事件标题**：{inc.raw_title}\n"
@@ -79,6 +88,7 @@ def format_incident_markdown(decision: DispatchDecision) -> tuple[str, str]:
             f"- **影响级别**：`{inc.severity.value.upper()}`（上游标识：`{inc.raw_severity_label}`）\n"
             f"- **波及范围**：{comps}（区域：{regions}）\n"
             f"- **发生时间**：`{format_local_time(inc.started_at)}`\n"
+            f"{extra_lines}"
             f"- **状态看板**：{links_md}\n"
             f"- **官方状态通报原文**：\n{advisory_block}"
         )

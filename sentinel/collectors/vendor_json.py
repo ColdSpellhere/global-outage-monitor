@@ -241,24 +241,79 @@ async def collect_m365_status(
     http: SplitHttpClient,
     tracked_open_uids: set[str] | None = None,
 ) -> list[NormalizedIncident]:
+    """Parses Microsoft 365 / Admin Center public status feeds (/api/feed/mac & /ppac).
+    Empirical check confirmed `/api/feed/mac` returns RSS 2.0 XML (with a static healthy placeholder item
+    when no public outage is active), while supporting JSON fallback if Microsoft switches serialization.
+    """
+    import feedparser
+    import hashlib
+
     urls = [u for u in (provider.url, provider.secondary_url) if u]
     results: list[NormalizedIncident] = []
     seen_uids: set[str] = set()
+    any_feed_succeeded = False
+    last_err = ""
 
     for feed_url in urls:
-        try:
-            res = await http.fetch(feed_url, route=provider.route)
-            if res.status_code != 200:
-                continue
-            txt = _decode_bytes_flexible(res.content).strip()
-            if not txt or txt.startswith("<!"):
-                continue
-            payload = json.loads(txt)
-        except Exception as exc:
-            logger.debug("M365 feed %s parse note: %s", feed_url, exc)
+        res = await http.fetch(feed_url, route=provider.route)
+        if res.status_code != 200:
+            last_err = f"HTTP {res.status_code} from {feed_url}"
             continue
 
-        # Normalize either list of incidents/services or dict wrapper
+        txt = _decode_bytes_flexible(res.content).strip()
+        if not txt or txt.lower().startswith("<!doctype html"):
+            last_err = f"SchemaDrift: HTML returned from {feed_url}"
+            continue
+
+        # Branch A: RSS / Atom XML (actual live format of status.cloud.microsoft/api/feed/mac)
+        if txt.startswith("<?xml") or "<rss" in txt[:200] or "<feed" in txt[:200]:
+            fp = feedparser.parse(txt)
+            any_feed_succeeded = True
+            for entry in fp.entries or []:
+                title = strip_html(str(entry.get("title") or "")).strip()
+                desc = strip_html(str(entry.get("summary") or entry.get("description") or "")).strip()
+                # Skip Microsoft's static "healthy" placeholder card
+                if "this site is updated when service issues are preventing" in desc.lower():
+                    continue
+                if title.lower() in ("microsoft admin center", "power platform admin center") and not desc:
+                    continue
+
+                guid = str(entry.get("id") or entry.get("guid") or title)
+                short_id = hashlib.sha1(guid.encode("utf-8")).hexdigest()[:12]
+                uid = f"{provider.id}:{short_id}"
+                if uid in seen_uids:
+                    continue
+                seen_uids.add(uid)
+
+                lc_status = map_status_string(f"{title} {desc}")
+                sev = infer_severity_from_text(title, desc, default=Severity.MAJOR)
+                pub_dt = parse_any_datetime(entry.get("published") or entry.get("updated"))
+                results.append(
+                    NormalizedIncident(
+                        incident_uid=uid,
+                        provider_id=provider.id,
+                        provider_name=provider.name,
+                        category=provider.category,
+                        severity=sev,
+                        status=lc_status,
+                        raw_title=title,
+                        raw_message=desc or title,
+                        raw_severity_label="M365_RSS_Advisory",
+                        affected_components=["Microsoft 365 / Outlook / Teams"],
+                        affected_regions=["Global"],
+                        status_url=str(entry.get("link") or provider.portal_url),
+                        portal_url=provider.portal_url,
+                        started_at=pub_dt,
+                        updated_at=pub_dt,
+                        resolved_at=pub_dt if lc_status == LifecycleStatus.RESOLVED else None,
+                        source_type="official_rss",
+                    )
+                )
+            continue
+
+        # Branch B: JSON payload
+        payload = json.loads(txt)
+        any_feed_succeeded = True
         items = payload if isinstance(payload, list) else (
             payload.get("Incidents")
             or payload.get("Posts")
@@ -274,7 +329,7 @@ async def collect_m365_status(
             if not isinstance(item, dict):
                 continue
             raw_status = str(item.get("Status") or item.get("status") or item.get("Classification") or "")
-            if raw_status.lower() in ("healthy", "normal", "ok", "available", "good", "serviceOperational".lower()):
+            if raw_status.lower() in ("healthy", "normal", "ok", "available", "good", "serviceoperational"):
                 continue
             inc_id = str(item.get("Id") or item.get("id") or item.get("IncidentId") or item.get("Name") or "m365-active")
             uid = f"{provider.id}:{inc_id}"
@@ -316,6 +371,9 @@ async def collect_m365_status(
                     source_type="official_api",
                 )
             )
+
+    if not any_feed_succeeded and last_err:
+        raise RuntimeError(last_err)
 
     # Auto-resolve previously tracked open M365 incidents once cleared from Microsoft public status feed
     for open_uid in (tracked_open_uids or set()) - seen_uids:

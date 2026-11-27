@@ -1,0 +1,757 @@
+{
+  "generated_at": "2026-11-27T09:03:26.465758+00:00",
+  "dataset_size": 553,
+  "runs": [
+    {
+      "mode": "v1_baseline",
+      "rubric_threshold": 75,
+      "total_incidents": 553,
+      "ground_truth_positives": 53,
+      "ground_truth_negatives": 500,
+      "confusion_matrix": {
+        "TP": 53,
+        "FP": 252,
+        "TN": 248,
+        "FN": 0
+      },
+      "precision": 0.1738,
+      "recall": 1.0,
+      "f1": 0.2961,
+      "postmortem_global_recall": 1.0,
+      "postmortem_tp_over_total": "8/8",
+      "action_counts": {
+        "outbreak": 305,
+        "resolved": 304,
+        "progress": 296
+      },
+      "dense_window_weekly_msgs": {
+        "2026-W41": 99,
+        "2026-W42": 57,
+        "2026-W43": 99,
+        "2026-W44": 118,
+        "2026-W45": 54,
+        "2026-W46": 118,
+        "2026-W47": 64,
+        "2026-W48": 47
+      },
+      "avg_weekly_messages_8w": 82.0,
+      "latency_seconds_p50": 37.5,
+      "latency_seconds_p90": 37.5,
+      "fp_examples": [
+        {
+          "uid": "npm:bptmjs4rmx8q",
+          "provider": "npm Registry",
+          "title": "Issue connecting to website and registry",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=40m, major_comps=0)"
+        },
+        {
+          "uid": "gworkspace:9q5n4sfDnxYzHj8FxEua",
+          "provider": "Google Workspace (Gmail / Drive / Meet)",
+          "title": "**Title:** Google Workspace customers may be experiencing missing account metadata, including primary email address and account creation time in the Admin Console\n**Description:** We are experiencing an issue with Admin Console beginning at Monday, 2026-01-19 10:10 PST.\nMitigation work is currently underway by our engineering team.\nThe mitigation is expected to complete by Tuesday, 2026-01-20 07:45 PST.\nWe will provide more information by Tuesday, 2026-01-20 08:00 PST.\nWe apologize to all who are affected by the disruption.\n**Symptoms:**\n- **Admin Console**: Administrators searching for or viewing users may see empty fields for primary email addresses and account creation dates. The issue may also affect display of user information where a user's email address would normally be present (such as Reporting or Activity events).\n- **Directory API**: Applications accessing the Directory API, such as Google Cloud Directory Sync (GCDS), may receive responses with missing email and account creation metadata.\n**Workaround:** None at the time.",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=1539m, major_comps=0)"
+        },
+        {
+          "uid": "gworkspace:nK23ZsSxV33wfkqXVeh3",
+          "provider": "Google Workspace (Gmail / Drive / Meet)",
+          "title": "**Title** : Some customers may have experienced an issue with Gemini where conversation history may not have been visible.\n**Description**\nWe are investigating an issue where chat histories are not visible on Gemini Web (gemini.google.com) and the Gemini mobile apps on Wednesday, 2026-02-18 08:30 PST.\nOur engineering team has identified a background process that was causing the missing user conversation metadata and has successfully stopped the process to prevent further impact.\nMitigation efforts are underway, and we do not have an ETA for completion at this time.\nWe will provide an update by Thursday, 2026-02-19 09:00 PST with current details.\nWe apologize to all who are affected by the disruption.\n**Symptoms**\n* Users may find that their sidebar is empty or that previously saved conversations are missing.\n* Users may receive an empty response when attempting to list or search for existing conversations.\n* New conversations can still be created and utilized normally.\n**Workaround**\n* Impacted web users on gemini.google.com can navigate to Menu (top left) > Settings & Help > Activity.\n* Alternatively, users can navigate to myactivity.google.com/product/gemini to view their conversation history.\n* Mobile users could navigate to their profile (top right) and select Gemini Apps Activity.",
+          "gt_reason": "Explicitly scoped to subset of customers/content"
+        },
+        {
+          "uid": "gworkspace:Cs3FwweNNVYwQzLnoy9D",
+          "provider": "Google Workspace (Gmail / Drive / Meet)",
+          "title": "**Summary**\nGoogle Chat is experiencing Issue with creating a new conversations\n**Description**\nOur engineering team continues to investigate the issue.\nWe will provide an update by Monday, 2026-02-23 00:45 PST with current details.\nWe apologize to all who are affected by the disruption.\n**Customer Symptoms**\nUsers may experience errors when attempting to create new conversations or spaces in Google Chat. Existing conversations remain functional.\n**Workaround**\nNone at the moment",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=123m, major_comps=0)"
+        },
+        {
+          "uid": "discord:nm7zsjzv8kd2",
+          "provider": "Discord",
+          "title": "Continued issues with presence and DM delivery",
+          "gt_reason": "Secondary sub-feature or latency-only metric, not core platform outage"
+        },
+        {
+          "uid": "aws:pes-20260301-mecentral1-fire",
+          "provider": "AWS (Amazon Web Services)",
+          "title": "[UAE] Multiple Services operational issue in me-central-1",
+          "gt_reason": "AWS PES (2026-03-01): Severe local physical event, but strictly isolated to non-core Middle East region (me-central-1); excluded per user scope."
+        },
+        {
+          "uid": "discord:f3dxbcrcsysw",
+          "provider": "Discord",
+          "title": "Guild Unavailability",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=21m, major_comps=0)"
+        },
+        {
+          "uid": "discord:clqzb7y8t0r8",
+          "provider": "Discord",
+          "title": "Issues sending and loading messages",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=51m, major_comps=0)"
+        },
+        {
+          "uid": "discord:nhs3zcp3g3j7",
+          "provider": "Discord",
+          "title": "Some servers unavailable",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=26m, major_comps=0)"
+        },
+        {
+          "uid": "discord:dsv750sj44fn",
+          "provider": "Discord",
+          "title": "Applications experiencing 503 errors",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=16m, major_comps=0)"
+        },
+        {
+          "uid": "discord:2vw56wyzvjqn",
+          "provider": "Discord",
+          "title": "Failure to start new voice calls",
+          "gt_reason": "Secondary sub-feature or latency-only metric, not core platform outage"
+        },
+        {
+          "uid": "npm:wjpr7d1kq5s1",
+          "provider": "npm Registry",
+          "title": "Issue with npm website and login.",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=47m, major_comps=0)"
+        },
+        {
+          "uid": "discord:jt67pjfbbs3q",
+          "provider": "Discord",
+          "title": "General API errors",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=20m, major_comps=0)"
+        },
+        {
+          "uid": "gworkspace:224ozRqzW4sFBDK8hLnT",
+          "provider": "Google Workspace (Gmail / Drive / Meet)",
+          "title": "**Title:**\nCustomers may experience delays in receiving and sending emails.\n**Description:**\nWe are aware of an issue with Gmail users experiencing delays in receiving and sending emails beginning at Wednesday, 2026-04-08 06:30 PDT.\nMitigation work is currently underway by our engineering team.\nWe do not have an ETA for mitigation at this point.\nWe will provide an update by Wednesday, 2026-04-08 12:00 PDT with current details.\n**Symptoms:**\nCustomers may experience delays in receiving and sending emails.\n**Workaround:**\nNone at this time.",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=490m, major_comps=0)"
+        },
+        {
+          "uid": "gworkspace:g3Jkha2rqwEMDsK11ThU",
+          "provider": "Google Workspace (Gmail / Drive / Meet)",
+          "title": "**Summary**\nAppSheet customers are experiencing redirection to asia-southeast.appsheet.com instead of their intended application URLs.\n**Description**\nBeginning on Wednesday, 2026-04-08 14:05 PDT, we are experiencing an issue with AppSheet that caused users to be erroneously redirected to the asia-southeast region.\nOur engineers have identified the cause was due to a recent change and have reverted. Our internal telemetry shows the signs of recovery and are currently monitoring the recovery status. We expect full service recovery within an hour.\nWe will provide an update by Wednesday, 2026-04-08 16:30 PDT with current details\n**Customer Symptoms**\nUsers are automatically redirected to asia-southeast.appsheet.com, which may cause \"Forbidden\" or 403 errors when attempting to access their apps.\n**Workaround**\nNone at this time.",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=95m, major_comps=0)"
+        }
+      ],
+      "fn_examples": []
+    },
+    {
+      "mode": "v2_rubric_t80",
+      "rubric_threshold": 80,
+      "total_incidents": 553,
+      "ground_truth_positives": 53,
+      "ground_truth_negatives": 500,
+      "confusion_matrix": {
+        "TP": 46,
+        "FP": 24,
+        "TN": 476,
+        "FN": 7
+      },
+      "precision": 0.6571,
+      "recall": 0.8679,
+      "f1": 0.748,
+      "postmortem_global_recall": 1.0,
+      "postmortem_tp_over_total": "8/8",
+      "action_counts": {
+        "outbreak": 70,
+        "resolved": 70,
+        "progress": 36
+      },
+      "dense_window_weekly_msgs": {
+        "2026-W41": 16,
+        "2026-W42": 13,
+        "2026-W43": 15,
+        "2026-W44": 20,
+        "2026-W45": 14,
+        "2026-W46": 38,
+        "2026-W47": 9,
+        "2026-W48": 10
+      },
+      "avg_weekly_messages_8w": 16.88,
+      "latency_seconds_p50": 787.5,
+      "latency_seconds_p90": 1791.2,
+      "fp_examples": [
+        {
+          "uid": "discord:f3dxbcrcsysw",
+          "provider": "Discord",
+          "title": "Guild Unavailability",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=21m, major_comps=0)"
+        },
+        {
+          "uid": "discord:nhs3zcp3g3j7",
+          "provider": "Discord",
+          "title": "Some servers unavailable",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=26m, major_comps=0)"
+        },
+        {
+          "uid": "discord:dsv750sj44fn",
+          "provider": "Discord",
+          "title": "Applications experiencing 503 errors",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=16m, major_comps=0)"
+        },
+        {
+          "uid": "discord:2vw56wyzvjqn",
+          "provider": "Discord",
+          "title": "Failure to start new voice calls",
+          "gt_reason": "Secondary sub-feature or latency-only metric, not core platform outage"
+        },
+        {
+          "uid": "discord:0gz6pdq1c141",
+          "provider": "Discord",
+          "title": "session starts, DM message delivery down",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=17m, major_comps=0)"
+        },
+        {
+          "uid": "gcp:utF3FMFdQfwBzJcGG6vf",
+          "provider": "Google Cloud (GCP)",
+          "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "vercel:w8r0qkm97p1c",
+          "provider": "Vercel",
+          "title": "New container functions are failing",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=47m, major_comps=0)"
+        },
+        {
+          "uid": "claude:vr9tpk8w7zr8",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors on Claude Code and Claude Cowork",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=179m, major_comps=0)"
+        },
+        {
+          "uid": "gcp:J5ia5t9p3g9Q5Wi7r8Ev",
+          "provider": "Google Cloud (GCP)",
+          "title": "Multiple products in us-central1-b are experiencing network service degradation.",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=250m, major_comps=0)"
+        },
+        {
+          "uid": "vercel:1z2qkcjgfx3y",
+          "provider": "Vercel",
+          "title": "Increased deployment failures",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=59m, major_comps=0)"
+        },
+        {
+          "uid": "discord:ty5bs3l7xgcf",
+          "provider": "Discord",
+          "title": "Server Unavailability",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=134m, major_comps=0)"
+        },
+        {
+          "uid": "discord:lf84xp6q5qjc",
+          "provider": "Discord",
+          "title": "Some servers unavailable",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=62m, major_comps=0)"
+        },
+        {
+          "uid": "discord:1z5kbv8r5pkv",
+          "provider": "Discord",
+          "title": "Google Pay Outage",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=28m, major_comps=0)"
+        },
+        {
+          "uid": "openai:4e63faa6e712",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "Some ChatGPT content may be unavailable on Android",
+          "gt_reason": "Explicitly scoped to subset of customers/content"
+        },
+        {
+          "uid": "vercel:sps6n39gm4sg",
+          "provider": "Vercel",
+          "title": "Increased build and deployment failures",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=396m, major_comps=0)"
+        }
+      ],
+      "fn_examples": [
+        {
+          "uid": "claude:ls6bn1x81m0w",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (26 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:6304r9jjhj34",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Intermittent error spikes for Claude Mythos 5.1 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (86 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "docker:f2dd224aedc6",
+          "provider": "Docker Hub",
+          "title": "Degraded performance and intermittent availability on Docker Hub",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (45 min)"
+        },
+        {
+          "uid": "claude:vx06kp8wfpq2",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (32 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:lqhknfdjrcst",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (41 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:r1b4f9bbnsx1",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5 and Claude Fable 5.2",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (75 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:fbvlx4wx4zx5",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Haiku 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (31 min, major_outage_comps=0)"
+        }
+      ]
+    },
+    {
+      "mode": "v2_rubric_t85",
+      "rubric_threshold": 85,
+      "total_incidents": 553,
+      "ground_truth_positives": 53,
+      "ground_truth_negatives": 500,
+      "confusion_matrix": {
+        "TP": 46,
+        "FP": 9,
+        "TN": 491,
+        "FN": 7
+      },
+      "precision": 0.8364,
+      "recall": 0.8679,
+      "f1": 0.8519,
+      "postmortem_global_recall": 1.0,
+      "postmortem_tp_over_total": "8/8",
+      "action_counts": {
+        "outbreak": 55,
+        "resolved": 55,
+        "progress": 25
+      },
+      "dense_window_weekly_msgs": {
+        "2026-W41": 13,
+        "2026-W42": 9,
+        "2026-W43": 15,
+        "2026-W44": 15,
+        "2026-W45": 14,
+        "2026-W46": 34,
+        "2026-W47": 9,
+        "2026-W48": 10
+      },
+      "avg_weekly_messages_8w": 14.88,
+      "latency_seconds_p50": 787.4,
+      "latency_seconds_p90": 1791.2,
+      "fp_examples": [
+        {
+          "uid": "gcp:utF3FMFdQfwBzJcGG6vf",
+          "provider": "Google Cloud (GCP)",
+          "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "claude:vr9tpk8w7zr8",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors on Claude Code and Claude Cowork",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=179m, major_comps=0)"
+        },
+        {
+          "uid": "openai:6d1aa9a2487e",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "Widespread feature degradation",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=45m, major_comps=0)"
+        },
+        {
+          "uid": "github:nms1dpzmh9d9",
+          "provider": "GitHub",
+          "title": "Delays for Pull Requests and Webhook deliveries",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "github:xxb3l2bm76dr",
+          "provider": "GitHub",
+          "title": "Incident with Webhooks and Actions",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=110m, major_comps=0)"
+        },
+        {
+          "uid": "github:6jm5k16vyhfg",
+          "provider": "GitHub",
+          "title": "Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=49m, major_comps=0)"
+        },
+        {
+          "uid": "openai:a02e96b40e6e",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "GPT-image-2.5 and 2.6 Sunburst & Flare High error rate",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=45m, major_comps=1)"
+        },
+        {
+          "uid": "kimi:77jvf97hy1jx",
+          "provider": "月之暗面 (Kimi / Moonshot)",
+          "title": "短信登录异常",
+          "gt_reason": "Short transient blip (13.0 min < 15 min)"
+        },
+        {
+          "uid": "kimi:t46qb2qdk941",
+          "provider": "月之暗面 (Kimi / Moonshot)",
+          "title": "google登录异常",
+          "gt_reason": "Short transient blip (13.0 min < 15 min)"
+        }
+      ],
+      "fn_examples": [
+        {
+          "uid": "claude:ls6bn1x81m0w",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (26 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:6304r9jjhj34",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Intermittent error spikes for Claude Mythos 5.1 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (86 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "docker:f2dd224aedc6",
+          "provider": "Docker Hub",
+          "title": "Degraded performance and intermittent availability on Docker Hub",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (45 min)"
+        },
+        {
+          "uid": "claude:vx06kp8wfpq2",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (32 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:lqhknfdjrcst",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (41 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:r1b4f9bbnsx1",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5 and Claude Fable 5.2",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (75 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:fbvlx4wx4zx5",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Haiku 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (31 min, major_outage_comps=0)"
+        }
+      ]
+    },
+    {
+      "mode": "v2_rubric_t89",
+      "rubric_threshold": 89,
+      "total_incidents": 553,
+      "ground_truth_positives": 53,
+      "ground_truth_negatives": 500,
+      "confusion_matrix": {
+        "TP": 35,
+        "FP": 6,
+        "TN": 494,
+        "FN": 18
+      },
+      "precision": 0.8537,
+      "recall": 0.6604,
+      "f1": 0.7447,
+      "postmortem_global_recall": 0.875,
+      "postmortem_tp_over_total": "7/8",
+      "action_counts": {
+        "outbreak": 41,
+        "resolved": 41,
+        "progress": 17
+      },
+      "dense_window_weekly_msgs": {
+        "2026-W41": 13,
+        "2026-W42": 9,
+        "2026-W43": 8,
+        "2026-W44": 8,
+        "2026-W45": 6,
+        "2026-W46": 23,
+        "2026-W47": 9,
+        "2026-W48": 7
+      },
+      "avg_weekly_messages_8w": 10.38,
+      "latency_seconds_p50": 787.4,
+      "latency_seconds_p90": 787.5,
+      "fp_examples": [
+        {
+          "uid": "gcp:utF3FMFdQfwBzJcGG6vf",
+          "provider": "Google Cloud (GCP)",
+          "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "openai:6d1aa9a2487e",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "Widespread feature degradation",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=45m, major_comps=0)"
+        },
+        {
+          "uid": "github:nms1dpzmh9d9",
+          "provider": "GitHub",
+          "title": "Delays for Pull Requests and Webhook deliveries",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "openai:a02e96b40e6e",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "GPT-image-2.5 and 2.6 Sunburst & Flare High error rate",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=45m, major_comps=1)"
+        },
+        {
+          "uid": "kimi:77jvf97hy1jx",
+          "provider": "月之暗面 (Kimi / Moonshot)",
+          "title": "短信登录异常",
+          "gt_reason": "Short transient blip (13.0 min < 15 min)"
+        },
+        {
+          "uid": "kimi:t46qb2qdk941",
+          "provider": "月之暗面 (Kimi / Moonshot)",
+          "title": "google登录异常",
+          "gt_reason": "Short transient blip (13.0 min < 15 min)"
+        }
+      ],
+      "fn_examples": [
+        {
+          "uid": "aws:pes-20260507-useast1-thermal",
+          "provider": "AWS (Amazon Web Services)",
+          "title": "[N. Virginia] Amazon EC2 and EBS operational issue in US-EAST-1",
+          "gt_reason": "AWS Official PES (2026-05-07): Multi-hour US-EAST-1 EC2/EBS outage cascading into major exchanges and SaaS."
+        },
+        {
+          "uid": "claude:ls6bn1x81m0w",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (26 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:461yvfrzpwtt",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for multiple models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (177 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:6304r9jjhj34",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Intermittent error spikes for Claude Mythos 5.1 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (86 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:7g1qpkyz5gxh",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for multiple models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (98 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "docker:f2dd224aedc6",
+          "provider": "Docker Hub",
+          "title": "Degraded performance and intermittent availability on Docker Hub",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (45 min)"
+        },
+        {
+          "uid": "claude:0ns5clsk8p2x",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (37 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:334jvgbrc4ff",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5 and other models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (99 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:vx06kp8wfpq2",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (32 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:0q89dylg9vjk",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (42 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:lqhknfdjrcst",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (41 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "github:pwxsjgnvrk6b",
+          "provider": "GitHub",
+          "title": "Incident with Actions, Pages, and Webhooks",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (93 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "github:smtdswd1h2w4",
+          "provider": "GitHub",
+          "title": "Incident with Pull Requests, Git Operations and Issues",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (120 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "github:xr3myzj7ms51",
+          "provider": "GitHub",
+          "title": "Incident with Actions and Pages",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (56 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:nn11wk485zfn",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (120 min, major_outage_comps=0)"
+        }
+      ]
+    },
+    {
+      "mode": "v2_rubric_t92",
+      "rubric_threshold": 92,
+      "total_incidents": 553,
+      "ground_truth_positives": 53,
+      "ground_truth_negatives": 500,
+      "confusion_matrix": {
+        "TP": 25,
+        "FP": 3,
+        "TN": 497,
+        "FN": 28
+      },
+      "precision": 0.8929,
+      "recall": 0.4717,
+      "f1": 0.6173,
+      "postmortem_global_recall": 0.875,
+      "postmortem_tp_over_total": "7/8",
+      "action_counts": {
+        "outbreak": 28,
+        "resolved": 28,
+        "progress": 11
+      },
+      "dense_window_weekly_msgs": {
+        "2026-W41": 13,
+        "2026-W42": 9,
+        "2026-W43": 8,
+        "2026-W44": 8,
+        "2026-W45": 6,
+        "2026-W46": 11,
+        "2026-W47": 0,
+        "2026-W48": 7
+      },
+      "avg_weekly_messages_8w": 7.75,
+      "latency_seconds_p50": 787.4,
+      "latency_seconds_p90": 787.5,
+      "fp_examples": [
+        {
+          "uid": "gcp:utF3FMFdQfwBzJcGG6vf",
+          "provider": "Google Cloud (GCP)",
+          "title": "We are investigating an issue where customers may experience timeouts, service degradations, errors, and elevated latencies across multiple products in the us-west1 region.",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        },
+        {
+          "uid": "openai:6d1aa9a2487e",
+          "provider": "OpenAI (ChatGPT / API)",
+          "title": "Widespread feature degradation",
+          "gt_reason": "Below headline catastrophe bar (impact=major, dur=45m, major_comps=0)"
+        },
+        {
+          "uid": "github:nms1dpzmh9d9",
+          "provider": "GitHub",
+          "title": "Delays for Pull Requests and Webhook deliveries",
+          "gt_reason": "Maintenance, peripheral plugin/add-in, or edge re-route notice"
+        }
+      ],
+      "fn_examples": [
+        {
+          "uid": "discord:9sng5r2j71sq",
+          "provider": "Discord",
+          "title": "Issues connecting to Discord",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (197 min)"
+        },
+        {
+          "uid": "npm:7q86pc3q1zgv",
+          "provider": "npm Registry",
+          "title": "npm Website is unavailable",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (84 min)"
+        },
+        {
+          "uid": "aws:pes-20260507-useast1-thermal",
+          "provider": "AWS (Amazon Web Services)",
+          "title": "[N. Virginia] Amazon EC2 and EBS operational issue in US-EAST-1",
+          "gt_reason": "AWS Official PES (2026-05-07): Multi-hour US-EAST-1 EC2/EBS outage cascading into major exchanges and SaaS."
+        },
+        {
+          "uid": "vercel:zxb1gkbxnktp",
+          "provider": "Vercel",
+          "title": "Dashboard authentication errors",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (55 min)"
+        },
+        {
+          "uid": "discord:73wgk29dznv4",
+          "provider": "Discord",
+          "title": "Messaging failures",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (87 min)"
+        },
+        {
+          "uid": "discord:pcg3nsfq6l2y",
+          "provider": "Discord",
+          "title": "Issues sending messages for bots and users",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (41 min)"
+        },
+        {
+          "uid": "claude:ls6bn1x81m0w",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (26 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:461yvfrzpwtt",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for multiple models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (177 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:6304r9jjhj34",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Intermittent error spikes for Claude Mythos 5.1 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (86 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:7g1qpkyz5gxh",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for multiple models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (98 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:4xvtc2gnq73l",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors on claude.ai, Claude Code, Claude Cowork and the Claude API",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (126 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "docker:f2dd224aedc6",
+          "provider": "Docker Hub",
+          "title": "Degraded performance and intermittent availability on Docker Hub",
+          "gt_reason": "Tier-0/1 Critical platform-wide outage (45 min)"
+        },
+        {
+          "uid": "claude:0ns5clsk8p2x",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5 and Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (37 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:334jvgbrc4ff",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Sonnet 5.5 and other models",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (99 min, major_outage_comps=0)"
+        },
+        {
+          "uid": "claude:vx06kp8wfpq2",
+          "provider": "Anthropic (Claude / Claude Code)",
+          "title": "Elevated errors for Claude Fable 5.1",
+          "gt_reason": "Tier-0 multi-component/widespread Major core outage (32 min, major_outage_comps=0)"
+        }
+      ]
+    }
+  ]
+}

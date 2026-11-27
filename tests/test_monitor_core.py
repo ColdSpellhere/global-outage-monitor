@@ -109,7 +109,7 @@ async def test_lifecycle_and_jsonl_sink(tmp_path: Path) -> None:
     jsonl_file = tmp_path / "events.jsonl"
     t0 = datetime(2026, 11, 25, 15, 55, 0, tzinfo=timezone.utc)
 
-    sm = IncidentStateMachine(db_file, progress_cooldown_minutes=20)
+    sm = IncidentStateMachine(db_file, progress_cooldown_minutes=20, major_dwell_minutes=0)
     inc = NormalizedIncident(
         incident_uid="github:live-1",
         provider_id="github",
@@ -168,3 +168,36 @@ async def test_canary_blackout_guard() -> None:
             assert await engine.evaluate_provider(prov, http, offline, hot_items=[]) == []
     finally:
         await http.close()
+
+
+def test_rubric_v2_blocks_flyio_nrt_and_cloudflare_control_plane() -> None:
+    filt = SeverityFilterEngine(alert_threshold=80)
+    fly_prov = ProviderConfig(id="flyio", name="Fly.io", category="cloud", collector="statuspage_v2")
+    cf_prov = ProviderConfig(id="cloudflare", name="Cloudflare", category="cloud", collector="statuspage_v2")
+
+    fly_inc = NormalizedIncident(
+        incident_uid="flyio:nrt1",
+        provider_id="flyio",
+        provider_name="Fly.io",
+        category="cloud",
+        severity=Severity.MAJOR,
+        status=LifecycleStatus.INVESTIGATING,
+        raw_title="NRT partial outage",
+        raw_message="A subset of hosts in the NRT (Tokyo) region are currently unreachable.",
+        raw_severity_label="major",
+    )
+    cf_inc = NormalizedIncident(
+        incident_uid="cloudflare:dash1",
+        provider_id="cloudflare",
+        provider_name="Cloudflare",
+        category="cloud",
+        severity=Severity.MAJOR,
+        status=LifecycleStatus.INVESTIGATING,
+        raw_title="Cloudflare Dashboard and Cloudflare API service issues",
+        raw_message="These issues do not affect the serving of cached files via the Cloudflare CDN or other security features at the Cloudflare Edge.",
+        raw_severity_label="major",
+        affected_components=["Dashboard", "API"],
+    )
+
+    assert filt.should_accept(fly_inc, fly_prov)[0] is False
+    assert filt.should_accept(cf_inc, cf_prov)[0] is False
