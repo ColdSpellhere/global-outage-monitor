@@ -61,14 +61,17 @@ class SplitHttpClient:
         self._proxy_client: httpx.AsyncClient | None = None
 
     async def start(self) -> None:
-        limits = httpx.Limits(max_connections=50, max_keepalive_connections=25)
+        direct_limits = httpx.Limits(max_connections=80, max_keepalive_connections=20, keepalive_expiry=15.0)
+        # Disable keep-alive reuse on HTTP CONNECT proxy tunnels to prevent httpcore PoolTimeout exhaustion
+        # when proxy/upstream nodes drop idle tunnels over 24/7 operation.
+        proxy_limits = httpx.Limits(max_connections=100, max_keepalive_connections=0)
         headers = {"User-Agent": DEFAULT_UA, "Accept": "*/*"}
         if self._direct_client is None:
             self._direct_client = httpx.AsyncClient(
                 trust_env=False,
                 follow_redirects=True,
                 timeout=self.timeout,
-                limits=limits,
+                limits=direct_limits,
                 headers=headers,
             )
         if self._proxy_client is None:
@@ -78,11 +81,24 @@ class SplitHttpClient:
                     trust_env=False,
                     follow_redirects=True,
                     timeout=self.timeout,
-                    limits=limits,
+                    limits=proxy_limits,
                     headers=headers,
                 )
             else:
                 self._proxy_client = self._direct_client
+
+    async def reset_proxy_client(self) -> None:
+        """Recreates the proxy HTTP client pool if PoolTimeout or stale tunnel exhaustion is detected."""
+        if not self.overseas_proxy:
+            return
+        old = self._proxy_client
+        self._proxy_client = None
+        if old is not None and old is not self._direct_client:
+            try:
+                await old.aclose()
+            except Exception:
+                pass
+        await self.start()
 
     async def close(self) -> None:
         if self._proxy_client and self._proxy_client is not self._direct_client:
@@ -164,6 +180,9 @@ class SplitHttpClient:
                     )
                 except Exception as exc:
                     last_exc = exc
+                    if isinstance(exc, httpx.PoolTimeout) and cur_route == "proxy":
+                        await self.reset_proxy_client()
+                        cur_client = self.client_for(cur_route)
                     if attempt < retries:
                         await asyncio.sleep(0.4 * (attempt + 1))
         assert last_exc is not None
@@ -198,7 +217,12 @@ class SplitHttpClient:
         if not dom_ok:
             logger.warning("Domestic Canary FAILED (%s) - local network appears offline!", dom_msg)
         if not prx_ok:
-            logger.warning("Overseas Canary FAILED (%s) - overseas route (%s) may be down!", prx_msg, self.overseas_proxy or "direct")
+            if "PoolTimeout" in prx_msg:
+                logger.warning("Overseas Proxy pool exhausted (%s) - recycling proxy client pool.", prx_msg)
+                await self.reset_proxy_client()
+                prx_ok, prx_msg = await _probe_any(self.PROXY_CANARIES, "proxy")
+            if not prx_ok:
+                logger.warning("Overseas Canary FAILED (%s) - overseas route (%s) may be down!", prx_msg, self.overseas_proxy or "direct")
         return CanaryHealth(
             domestic_ok=dom_ok,
             proxy_ok=prx_ok,
