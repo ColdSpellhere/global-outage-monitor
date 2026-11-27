@@ -63,6 +63,7 @@ class MonitorCoordinator:
         )
         self.radar = HotRadarAndProbeEngine(
             probe_failure_threshold=app_config.probe_failure_threshold,
+            enable_standalone_probe_alerts=app_config.enable_standalone_probe_alerts,
         )
         self.filter_engine = SeverityFilterEngine()
         self.dispatcher = EventDispatcher(

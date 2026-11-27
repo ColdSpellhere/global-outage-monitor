@@ -15,8 +15,9 @@ polling:
   progress_cooldown_minutes: 20
   # 首次启动空库时仅静默归档历史与陈旧工单，避免初次运行刷屏
   bootstrap_active_only: true
-  # 合成探针连续 5xx / 断联多少轮才判定为硬故障
-  probe_failure_threshold: 3
+  # 网关拨测默认仅作辅助诊断，绝不单独触发告警（宁可不报，绝不因单机网络/代理抖动误报）
+  enable_standalone_probe_alerts: false
+  probe_failure_threshold: 5
 
 output:
   # 控制台输出（支持 "markdown" 或 "json"）

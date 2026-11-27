@@ -39,9 +39,17 @@ class HotRadarAndProbeEngine:
     TOUTIAO_URL = "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc"
     BILIBILI_URL = "https://app.bilibili.com/x/v2/search/trending/ranking?limit=30"
 
-    def __init__(self, probe_failure_threshold: int = 3) -> None:
-        self.probe_failure_threshold = max(2, probe_failure_threshold)
+    def __init__(
+        self,
+        probe_failure_threshold: int = 5,
+        enable_standalone_probe_alerts: bool = False,
+        hot_confirm_cycles: int = 2,
+    ) -> None:
+        self.probe_failure_threshold = max(4, probe_failure_threshold)
+        self.enable_standalone_probe_alerts = enable_standalone_probe_alerts
+        self.hot_confirm_cycles = max(1, hot_confirm_cycles)
         self._consecutive_failures: dict[str, int] = {}
+        self._consecutive_hot_hits: dict[str, int] = {}
 
     async def fetch_all_hot_boards(self, http: SplitHttpClient) -> list[HotTopicItem]:
         results = await asyncio.gather(
@@ -193,23 +201,31 @@ class HotRadarAndProbeEngine:
     ) -> list[NormalizedIncident]:
         now = datetime.now(timezone.utc)
         hot_hits = self.match_hot_outage_for_provider(provider, hot_items)
-        all_probes_failed, probe_diags = await self.probe_endpoints(provider, http, canaries)
+        boards_hit = {h.board for h in hot_hits}
+        best_rank = min((h.rank for h in hot_hits), default=999)
 
-        if all_probes_failed:
+        # Gateway probing is strictly auxiliary diagnostic context by default (never triggers standalone alerts)
+        all_probes_failed = False
+        probe_diags: list[str] = []
+        if self.enable_standalone_probe_alerts or hot_hits:
+            all_probes_failed, probe_diags = await self.probe_endpoints(provider, http, canaries)
+
+        if self.enable_standalone_probe_alerts and all_probes_failed:
             self._consecutive_failures[provider.id] = self._consecutive_failures.get(provider.id, 0) + 1
         else:
             self._consecutive_failures[provider.id] = 0
 
         consec = self._consecutive_failures[provider.id]
-        boards_hit = {h.board for h in hot_hits}
-        best_rank = min((h.rank for h in hot_hits), default=999)
 
-        # High-confidence trigger rules:
-        # Rule 1: >=2 hot-search boards simultaneously trending "#XX崩了#" OR Top-12 hot-search rank
-        # Rule 2: 1 hot-search board (rank <= 30) + at least 1 cycle of probe failure
-        # Rule 3: Pure synthetic multi-endpoint hard failure for >= probe_failure_threshold consecutive cycles
-        hot_confirmed = len(boards_hit) >= 2 or best_rank <= 12 or (len(boards_hit) >= 1 and consec >= 1)
-        probe_confirmed = consec >= self.probe_failure_threshold
+        raw_hot_signal = len(boards_hit) >= 2 or best_rank <= 10
+        if raw_hot_signal:
+            self._consecutive_hot_hits[provider.id] = self._consecutive_hot_hits.get(provider.id, 0) + 1
+        else:
+            self._consecutive_hot_hits[provider.id] = 0
+        hot_consec = self._consecutive_hot_hits[provider.id]
+
+        hot_confirmed = len(boards_hit) >= 2 or hot_consec >= self.hot_confirm_cycles
+        probe_confirmed = self.enable_standalone_probe_alerts and consec >= self.probe_failure_threshold
 
         results: list[NormalizedIncident] = []
         day_key = now.strftime("%Y%m%d")

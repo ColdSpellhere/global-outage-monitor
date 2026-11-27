@@ -19,7 +19,8 @@ class AppConfig:
     interval_seconds: int = 75
     progress_cooldown_minutes: int = 20
     bootstrap_active_only: bool = True
-    probe_failure_threshold: int = 3
+    probe_failure_threshold: int = 5
+    enable_standalone_probe_alerts: bool = False
 
     console_enabled: bool = True
     console_format: str = "markdown"  # markdown | json
@@ -49,7 +50,8 @@ def load_app_config(config_path: Path | None = None) -> AppConfig:
         interval_seconds=int(poll.get("interval_seconds", 75)),
         progress_cooldown_minutes=int(poll.get("progress_cooldown_minutes", 20)),
         bootstrap_active_only=bool(poll.get("bootstrap_active_only", True)),
-        probe_failure_threshold=int(poll.get("probe_failure_threshold", 3)),
+        probe_failure_threshold=int(poll.get("probe_failure_threshold", 5)),
+        enable_standalone_probe_alerts=bool(poll.get("enable_standalone_probe_alerts", False)),
         console_enabled=bool(out.get("console_enabled", True)),
         console_format=str(out.get("console_format", "markdown")),
         jsonl_path=str(out.get("jsonl_path", "data/events.jsonl")).strip(),
